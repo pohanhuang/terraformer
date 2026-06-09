@@ -3,22 +3,22 @@ name: linter
 on:
   push:
     branches:
-    - master
+      - master
   pull_request:
     branches:
-    - master
+      - master
 
 jobs:
   linter:
     name: golangci-lint
     runs-on: ubuntu-latest
     steps:
-    - name: Check out code into the Go module directory
-      uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5 # v2
-    - name: golangci-lint
-      uses: reviewdog/action-golangci-lint@c76cceaaab89abe74e649d2e34c6c9adc26662d2 # v2
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        tool_name: golangci-lint
-        go_version: 1.21
-        golangci_lint_version: v1.55.2
+      - name: Check out code into the Go module directory
+        uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5 # v2
+      - name: golangci-lint
+        uses: c76cceaaab89abe74e649d2e34c6c9adc26662d2 # v2
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          tool_name: golangci-lint
+          go-version-file: go.mod
+          golangci_lint_version: v1.55.2
